@@ -1,0 +1,349 @@
+:root {
+  --primary: #c43e1c;
+  --primary-hover: #a53114;
+  --accent: #1565c0;
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --border: #e2e6ef;
+  --text: #1f2937;
+  --muted: #64748b;
+  --good: #1e7e34;
+  --bad: #c62828;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.app {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 12px 12px 84px;
+}
+
+.topbar {
+  background: linear-gradient(135deg, #c43e1c, #e65100);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: 0 3px 10px rgba(196, 62, 28, 0.22);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.topbar .sub {
+  font-size: 11px;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+.host-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  white-space: nowrap;
+}
+
+.section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 7px;
+}
+
+.game-card {
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 9px;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.game-card:hover {
+  border-color: var(--primary);
+  background: #fff8f6;
+}
+
+.game-card.active {
+  border-color: var(--primary);
+  background: #fff1ec;
+  box-shadow: 0 0 0 2px rgba(196, 62, 28, 0.15);
+}
+
+.game-card .g-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 12.5px;
+}
+
+.game-card .g-lvl {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.game-desc {
+  font-size: 12px;
+  color: var(--muted);
+  background: #f8fafc;
+  border-left: 3px solid var(--primary);
+  padding: 7px 10px;
+  border-radius: 0 6px 6px 0;
+  margin-top: 8px;
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: end;
+}
+
+label.field-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+input[type="text"], select, textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 9px;
+  font: inherit;
+  color: var(--text);
+  background: #fff;
+}
+
+input[type="text"]:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(196, 62, 28, 0.12);
+}
+
+.theme-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.theme-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.theme-chip.active {
+  border-color: var(--primary);
+  background: #fff1ec;
+}
+
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  display: inline-block;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.btn {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  border-radius: 7px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.15s;
+}
+
+.btn:hover { background: #f1f5f9; }
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover { background: var(--primary-hover); }
+
+.btn-accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-accent:hover { background: #0d47a1; }
+
+.btn-danger {
+  color: var(--bad);
+  border-color: #f3c6c6;
+  padding: 4px 7px;
+  font-size: 11px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 420px;
+}
+
+table.data-table th {
+  background: #f8fafc;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: left;
+  padding: 6px 7px;
+  border-bottom: 1px solid var(--border);
+}
+
+table.data-table td {
+  padding: 4px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: top;
+}
+
+table.data-table td input {
+  padding: 5px 7px;
+  font-size: 12px;
+  border-radius: 5px;
+}
+
+.img-preview {
+  max-height: 90px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  margin-top: 6px;
+  display: block;
+}
+
+.paste-box {
+  margin-top: 8px;
+  padding: 9px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 7px;
+}
+
+.paste-box textarea {
+  min-height: 82px;
+  font-size: 12px;
+  margin: 5px 0;
+}
+
+.action-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border);
+  padding: 10px 12px;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  z-index: 20;
+}
+
+.action-bar .btn {
+  padding: 9px 14px;
+  font-size: 13px;
+  flex: 1;
+  max-width: 340px;
+  justify-content: center;
+}
+
+.toast {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e293b;
+  color: #fff;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  z-index: 50;
+  max-width: 92%;
+  text-align: center;
+}
+
+.toast.ok { background: var(--good); }
+.toast.err { background: var(--bad); }
+.hidden { display: none !important; }

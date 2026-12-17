@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>a8f3e210-7c4b-4d91-9e6a-4012c8b5e901</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>TroChoiLopHoc</ProviderName>
+  <DefaultLocale>vi-VN</DefaultLocale>
+  <DisplayName DefaultValue="Trò chơi lớp học"/>
+  <Description DefaultValue="Tạo nhanh 10 trò chơi tương tác PowerPoint (.pptx chạy offline) cho Office 365 macOS, Windows và Web."/>
+  <IconUrl DefaultValue="https://binhsphoa2026.github.io/trochoipowerpoint-addin/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://binhsphoa2026.github.io/trochoipowerpoint-addin/assets/icon-64.png"/>
+  <SupportUrl DefaultValue="https://github.com/binhsphoa2026/trochoipowerpoint-addin"/>
+  <AppDomains>
+    <AppDomain>https://binhsphoa2026.github.io</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Presentation"/>
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.2">
+      <Set Name="PowerPointApi" MinVersion="1.2"/>
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://binhsphoa2026.github.io/trochoipowerpoint-addin/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Presentation">
+        <DesktopFormFactor>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="CLG.Group">
+                <Label resid="CLG.GroupLabel"/>
+                <Icon>
+                  <bt:Image size="16" resid="CLG.Icon16"/>
+                  <bt:Image size="32" resid="CLG.Icon32"/>
+                  <bt:Image size="80" resid="CLG.Icon80"/>
+                </Icon>
+                <Control xsi:type="Button" id="CLG.OpenButton">
+                  <Label resid="CLG.ButtonLabel"/>
+                  <Supertip>
+                    <Title resid="CLG.ButtonLabel"/>
+                    <Description resid="CLG.ButtonDesc"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="CLG.Icon16"/>
+                    <bt:Image size="32" resid="CLG.Icon32"/>
+                    <bt:Image size="80" resid="CLG.Icon80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>CLG.Taskpane</TaskpaneId>
+                    <SourceLocation resid="CLG.TaskpaneUrl"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="CLG.Icon16" DefaultValue="https://binhsphoa2026.github.io/trochoipowerpoint-addin/assets/icon-32.png"/>
+        <bt:Image id="CLG.Icon32" DefaultValue="https://binhsphoa2026.github.io/trochoipowerpoint-addin/assets/icon-32.png"/>
+        <bt:Image id="CLG.Icon80" DefaultValue="https://binhsphoa2026.github.io/trochoipowerpoint-addin/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="CLG.TaskpaneUrl" DefaultValue="https://binhsphoa2026.github.io/trochoipowerpoint-addin/taskpane.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="CLG.GroupLabel" DefaultValue="Trò chơi lớp học"/>
+        <bt:String id="CLG.ButtonLabel" DefaultValue="Trò chơi lớp học"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="CLG.ButtonDesc" DefaultValue="Mở bảng tạo trò chơi tương tác PowerPoint (chạy offline trên Mac, Windows, Web)."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

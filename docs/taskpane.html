@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trò chơi lớp học — PowerPoint Add-in</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+</head>
+<body>
+  <div id="toast" class="toast hidden"></div>
+
+  <div class="app">
+    <div class="topbar">
+      <div>
+        <h1>🎮 Trò chơi lớp học</h1>
+        <div class="sub">Tạo slide trò chơi .pptx có hiệu ứng &amp; bấm chọn — chạy offline</div>
+      </div>
+      <span id="hostBadge" class="host-badge">Đang tải...</span>
+    </div>
+
+    <div class="section">
+      <div class="section-title">1. Chọn trò chơi (10 trò không macro)</div>
+      <div id="gameGrid" class="game-grid"></div>
+      <div id="gameDesc" class="game-desc"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. Tiêu đề &amp; Giao diện</div>
+      <div class="row-2" style="margin-bottom: 10px;">
+        <div>
+          <label class="field-label" for="titleInput">Tiêu đề trò chơi</label>
+          <input id="titleInput" type="text" placeholder="Nhập tiêu đề..." />
+        </div>
+        <div>
+          <label class="field-label" for="langSelect">Ngôn ngữ nút</label>
+          <select id="langSelect">
+            <option value="vi">Tiếng Việt</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+      <label class="field-label">Chọn giao diện (9 mẫu màu)</label>
+      <div id="themeGrid" class="theme-grid"></div>
+
+      <div id="puzzleExtra" class="hidden" style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e6ef;">
+        <div class="row-2">
+          <div>
+            <label class="field-label" for="secretInput">Từ khóa / Đáp án bí ẩn phía sau mảnh ghép</label>
+            <input id="secretInput" type="text" placeholder="Ví dụ: VỊNH HẠ LONG" />
+          </div>
+          <div>
+            <label class="field-label" for="imgInput">Ảnh bí ẩn (tuỳ chọn)</label>
+            <input id="imgInput" type="file" accept="image/png,image/jpeg,image/gif" style="font-size: 11px;" />
+          </div>
+        </div>
+        <img id="imgPreview" class="img-preview hidden" alt="Xem trước ảnh bí ẩn" />
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <span>3. Nhập nội dung câu hỏi</span>
+      </div>
+      <div class="toolbar">
+        <button id="btnAddRow" type="button" class="btn">＋ Thêm dòng</button>
+        <button id="btnTogglePaste" type="button" class="btn">📋 Dán từ Excel / Word</button>
+        <button id="btnSample" type="button" class="btn">🔄 Nạp mẫu</button>
+      </div>
+
+      <div id="pasteBox" class="paste-box hidden">
+        <label class="field-label" for="pasteArea">Dán các dòng từ Excel (phân tách bằng Tab) hoặc CSV:</label>
+        <textarea id="pasteArea" placeholder="Dán dữ liệu vào đây..."></textarea>
+        <button id="btnApplyPaste" type="button" class="btn btn-accent">Áp dụng dữ liệu dán</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead id="dataHead"></thead>
+          <tbody id="dataBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="action-bar">
+    <button id="btnInsert" type="button" class="btn btn-primary hidden">✨ Chèn vào bài giảng</button>
+    <button id="btnDownload" type="button" class="btn btn-accent">⬇ Tải file .pptx</button>
+  </div>
+
+  <script src="js/pptxEngine.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
